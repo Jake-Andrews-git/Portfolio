@@ -46,17 +46,6 @@ $education = $portfolio['education'] ?? [];
                     </article>
                 </div>
             <?php endforeach; ?>
-            <div class="col-md-6">
-                <article class="card border-0 shadow-sm h-100 next-step-card">
-                    <div class="card-body">
-                        <p class="text-uppercase small fw-semibold text-primary mb-1">Next step</p>
-                        <h4 class="h5 mb-2">Graduate software engineering role</h4>
-                        <p class="text-body-secondary mb-0">
-                            I am seeking graduate opportunities in software engineering, backend development, cloud engineering, or cyber security.
-                        </p>
-                    </div>
-                </article>
-            </div>
         </div>
     </div>
 </section>
