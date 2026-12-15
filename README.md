@@ -1,53 +1,39 @@
-# Jake Andrews Portfolio
+<div align="center">
 
-Custom PHP portfolio site with structured portfolio content and Vercel deployment support through `vercel-php`.
+# Jake Andrews
 
-## Local Development
+**Junior Software Engineer at Citizens Advice (SORT) · BSc (Hons) Computer Science, First Class (University of Salford, 2026)**
 
-```powershell
-php -S localhost:8000 -t public public/index.php
-```
+Secure backend systems, REST APIs and full-stack applications.
 
-Open `http://localhost:8000`.
+[**View the live site →**](https://portfolio-kappa-ten-whvzlseqzx.vercel.app)
 
-## Configuration
+</div>
 
-Optional environment variables:
+---
 
-- `PORTFOLIO_CONTACT_EMAIL`: shows the email CTA and footer email link.
-- `PORTFOLIO_GITHUB_URL`: overrides the GitHub profile link.
-- `PORTFOLIO_LINKEDIN_URL`: overrides the LinkedIn profile link.
-- `PORTFOLIO_LIVE_URL`: adds the production/demo link to the Portfolio Website project card.
-- `APP_ENV`: defaults to `development`.
-- `APP_BASE_URL`: defaults to an empty root-relative base URL.
+## About this site
 
-## Vercel Deployment
+This is my personal portfolio. I designed and built it myself, from scratch, as a lightweight PHP application with no framework and no database. It's deployed on Vercel.
 
-The Vercel CLI is installed at:
+All the content (projects, case studies, skills, experience) comes from a single structured data file, so the site stays easy to keep up to date as my work grows.
 
-```powershell
-C:\Users\jakeg\AppData\Local\pnpm\bin\vercel.CMD
-```
+## Featured work
 
-If pnpm's global bin directory is added to `PATH`, `vercel` can be used directly. Otherwise run the full path:
+| Project | What it is | Stack |
+|---|---|---|
+| [**YourVault**](https://github.com/Jake-Andrews-git/Your-Vault) | My final year project: a secure password manager with Argon2id hashing, AES-GCM encryption, TOTP MFA and breach checks, validated with OWASP ZAP | FastAPI · PostgreSQL |
+| [**Tako Chart**](https://github.com/G12-hc/tako-chart) | Client-led repository analytics platform built in a Scrum team. I was the backend developer and also worked across the frontend | FastAPI · Plotly.js · GitHub API |
+| **PriceWatch** | Cloud-native retail price monitoring platform with an event-driven architecture | TypeScript · NestJS · React · RabbitMQ · Docker |
+| [**Music Review API**](https://github.com/Jake-Andrews-git/AWDAssignment1) | REST API with JWT auth, OpenAPI docs, role hierarchy and third-party music metadata integrations | Symfony · Doctrine |
+| [**Visual Information Analysis**](https://github.com/Jake-Andrews-git/VIA_Assignment1) | Vehicle image segmentation, enhancement and reconstruction, evaluated with SSIM, PSNR and MSE | Python · OpenCV |
 
-```powershell
-& "C:\Users\jakeg\AppData\Local\pnpm\bin\vercel.CMD" login
-& "C:\Users\jakeg\AppData\Local\pnpm\bin\vercel.CMD" link
-& "C:\Users\jakeg\AppData\Local\pnpm\bin\vercel.CMD"
-& "C:\Users\jakeg\AppData\Local\pnpm\bin\vercel.CMD" --prod
-```
+Each project has a full case study (problem, approach, outcome) on the [live site](https://portfolio-kappa-ten-whvzlseqzx.vercel.app).
 
-Set `PORTFOLIO_CONTACT_EMAIL` and `PORTFOLIO_LIVE_URL` in Vercel project settings before the production deployment.
+## Built with
 
-Vercel Web Analytics is loaded with the HTML snippet in `app/Views/layout.php`. The `@vercel/analytics/next` package import is for Next.js apps, so this PHP site does not need a Node analytics package.
+PHP 8 · Bootstrap · vanilla JavaScript · Vercel (`vercel-php`) · Vercel Web Analytics
 
-Current Vercel production URL:
+## Ownership
 
-```text
-https://portfolio-kappa-ten-whvzlseqzx.vercel.app
-```
-
-## Repository Content Review
-
-GitHub private repository access is not currently available through `gh` or the connector in this environment. Once authenticated, review accessible owned repositories, prioritise original non-archived work, and add the strongest examples to `config/portfolio.php`.
+© Jake Andrews. The code is MIT licensed (see [LICENSE](LICENSE)). The written content, project screenshots and personal details are mine. Please don't present them as your own.

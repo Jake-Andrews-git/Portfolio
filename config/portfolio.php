@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 return [
     'hero' => [
-        'eyebrow' => 'Graduate software engineer',
+        'eyebrow' => 'Junior Software Engineer at Citizens Advice',
         'name' => 'Jake Andrews',
         'title' => 'First Class Honours Computer Science Graduate',
         'tagline' => 'I build secure backend systems, REST APIs, and full-stack applications across Python, TypeScript, PHP, Java, and cloud-ready infrastructure.',
@@ -172,6 +172,16 @@ return [
         ],
     ],
     'experience' => [
+        [
+            'role' => 'Junior Software Engineer',
+            'company' => 'Citizens Advice (SORT)',
+            'dates' => 'Nov 2026 - Present',
+            'details' => [
+                'Full-stack engineer in the SORT team, contributing across the whole stack wherever the team needs it.',
+                'Build and maintain Python FastAPI services and React / Next.js frontends written in TypeScript with Tailwind CSS.',
+                'Deliver work through an agile ticket workflow, with code review and pull requests, on tools that help Citizens Advice advisers support the public.',
+            ],
+        ],
         [
             'role' => 'Shop Assistant',
             'company' => 'Parfetts / Go Local',
