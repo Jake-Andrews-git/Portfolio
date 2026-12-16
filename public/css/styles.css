@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tokens
    Palette "Signal": warm bone paper in light mode, graphite in dark mode,
-   signal yellow used for fills and glows. Text accents use --accent-ink,
+   vermilion used for fills, rules and glows. Text accents use --accent-ink,
    which stays above 4.5:1 on every surface in both themes.
    ========================================================================== */
 :root {
@@ -13,13 +13,13 @@
     --ink-muted: #5c6370;
     --line: rgb(27 29 34 / 0.12);
     --line-strong: #8f8a7d;
-    --accent: #f5c518;
-    --accent-hover: #e3b300;
-    --accent-ink: #8a5a00;
-    --accent-on: #1b1d22;
-    --accent-wash: rgb(245 197 24 / 0.16);
-    --focus: #8a5a00;
-    --glow: rgb(245 197 24 / 0.34);
+    --accent: #b23a1c;
+    --accent-hover: #962f15;
+    --accent-ink: #b23a1c;
+    --accent-on: #ffffff;
+    --accent-wash: rgb(178 58 28 / 0.09);
+    --focus: #b23a1c;
+    --glow: rgb(232 90 52 / 0.24);
     --grid-line: rgb(27 29 34 / 0.045);
     --shadow: 0 1px 2px rgb(27 29 34 / 0.05), 0 12px 32px -12px rgb(27 29 34 / 0.18);
     --shadow-lift: 0 1px 2px rgb(27 29 34 / 0.06), 0 22px 44px -16px rgb(27 29 34 / 0.26);
@@ -39,10 +39,10 @@
     --bs-secondary-color: var(--ink-muted);
     --bs-border-color: var(--line);
     --bs-link-color: var(--accent-ink);
-    --bs-link-color-rgb: 138, 90, 0;
+    --bs-link-color-rgb: 178, 58, 28;
     --bs-link-hover-color: var(--ink);
     --bs-link-hover-color-rgb: 27, 29, 34;
-    --bs-primary-rgb: 138, 90, 0;
+    --bs-primary-rgb: 178, 58, 28;
     --bs-heading-color: var(--ink);
     color-scheme: light;
 }
@@ -56,21 +56,21 @@
     --ink-muted: #aca89e;
     --line: rgb(242 239 230 / 0.11);
     --line-strong: #6b675e;
-    --accent: #f5c518;
-    --accent-hover: #ffd84a;
-    --accent-ink: #f5c518;
+    --accent: #ff6a45;
+    --accent-hover: #ff8a6b;
+    --accent-ink: #ff7a55;
     --accent-on: #141414;
-    --accent-wash: rgb(245 197 24 / 0.12);
-    --focus: #f5c518;
-    --glow: rgb(245 197 24 / 0.22);
+    --accent-wash: rgb(255 106 69 / 0.12);
+    --focus: #ff7a55;
+    --glow: rgb(255 106 69 / 0.18);
     --grid-line: rgb(242 239 230 / 0.035);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 36px -14px rgb(0 0 0 / 0.7);
     --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.45), 0 24px 48px -16px rgb(0 0 0 / 0.8);
     --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
-    --bs-link-color-rgb: 245, 197, 24;
+    --bs-link-color-rgb: 255, 122, 85;
     --bs-link-hover-color-rgb: 242, 239, 230;
-    --bs-primary-rgb: 245, 197, 24;
+    --bs-primary-rgb: 255, 122, 85;
     color-scheme: dark;
 }
 
@@ -751,6 +751,14 @@ a:hover {
     row-gap: 1.25rem;
 }
 
+/* Text and buttons sit above the figure's glow, which spills past the frame. */
+.case-study-head,
+.case-study-details,
+.case-study-actions {
+    position: relative;
+    z-index: 1;
+}
+
 .case-study-head {
     grid-area: head;
 }
@@ -806,9 +814,12 @@ a:hover {
 }
 
 /* --- Evidence figure: frosted window around a real-ratio screenshot --- */
-.evidence-wrap {
-    align-self: start;
+.evidence-col {
     grid-area: figure;
+    min-width: 0;
+}
+
+.evidence-wrap {
     isolation: isolate;
     position: relative;
 }
@@ -1270,6 +1281,8 @@ a:hover {
         position: sticky;
         top: 6.5rem;
     }
+
+
 
     .case-study-with-evidence .case-study-details .case-study-detail:first-child {
         margin-top: 0.25rem;
