@@ -91,6 +91,13 @@
     window.addEventListener('load', handleScroll);
     handleScroll();
 
+    // On phones, case-study sections start collapsed so the page is not a wall of text.
+    if (window.matchMedia('(max-width: 767.98px)').matches) {
+        document.querySelectorAll('details.case-study-detail').forEach((detail) => {
+            detail.open = false;
+        });
+    }
+
     // Screenshot lightbox: a native <dialog> handles Esc, focus trapping and focus return.
     const lightbox = document.querySelector('[data-lightbox]');
 

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tokens
    Palette "Relic": liquid chrome on lavender-white in light mode, bone ink
-   on near-black in dark mode, with one oxblood accent.
+   on near-black in dark mode, with one cobalt accent.
    Text accents use --accent-ink, which stays above 4.5:1 on every surface
    in both themes. Gradient text never drops below 5:1 against the page.
    ========================================================================== */
@@ -14,12 +14,12 @@
     --ink-muted: #4d5466;
     --line: rgb(17 21 33 / 0.12);
     --line-strong: #7a8296;
-    --accent: #8c2a1b;
-    --accent-hover: #6f2014;
-    --accent-ink: #8c2a1b;
+    --accent: #2443b8;
+    --accent-hover: #1b3494;
+    --accent-ink: #2443b8;
     --accent-on: #ffffff;
-    --accent-wash: rgb(140 42 27 / 0.08);
-    --focus: #8c2a1b;
+    --accent-wash: rgb(36 67 184 / 0.08);
+    --focus: #2443b8;
     --glow: rgb(150 160 200 / 0.4);
     --grid-line: rgb(17 21 33 / 0.04);
     --ray: rgb(17 21 33 / 0.07);
@@ -29,10 +29,10 @@
     --shadow-lift: 0 1px 2px rgb(17 21 33 / 0.08), 0 22px 44px -16px rgb(17 21 33 / 0.32);
     --highlight: inset 0 1px 0 rgb(255 255 255 / 0.85);
 
-    --chrome: linear-gradient(180deg, #ffffff 0%, #eef0f6 42%, #d5dae5 58%, #e8ebf2 100%);
-    --gunmetal: linear-gradient(180deg, #5a6273 0%, #3d4453 46%, #2f3540 58%, #3b4250 100%);
+    --chrome: linear-gradient(180deg, #ffffff 0%, #e7eaf1 100%);
+    --gunmetal: linear-gradient(180deg, #4a5160 0%, #2f3540 100%);
     --chrome-ink: #111521;
-    --chrome-text: linear-gradient(180deg, #2a3245 0%, #0d111b 42%, #56627a 54%, #1b2232 76%, #34405a 100%);
+    --chrome-text: linear-gradient(100deg, #0d111b 0%, #0d111b 30%, #3a4560 48%, #0d111b 64%, #1b2232 100%);
     --chrome-edge: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(100 110 135 / 0.7));
     --chrome-rule: linear-gradient(90deg, #5d6880, #ffffff 28%, #8791a8 52%, #e9ecf3 76%, #5d6880);
     --chrome-rule-v: linear-gradient(180deg, #4b5670, #c2c8d6 28%, #66718a 52%, #a9b1c2 76%, #4b5670);
@@ -58,10 +58,10 @@
     --bs-secondary-color: var(--ink-muted);
     --bs-border-color: var(--line);
     --bs-link-color: var(--accent-ink);
-    --bs-link-color-rgb: 140, 42, 27;
+    --bs-link-color-rgb: 36, 67, 184;
     --bs-link-hover-color: var(--ink);
     --bs-link-hover-color-rgb: 17, 21, 33;
-    --bs-primary-rgb: 140, 42, 27;
+    --bs-primary-rgb: 36, 67, 184;
     --bs-heading-color: var(--ink);
     color-scheme: light;
 }
@@ -71,43 +71,43 @@
     --bg-raised: #0f0f12;
     --surface: #141418;
     --surface-glass: rgb(22 22 27 / 0.62);
-    --ink: #ece6d3;
-    --ink-muted: #b0a88f;
-    --line: rgb(236 230 211 / 0.1);
-    --line-strong: #6b6557;
-    --accent: #d9775a;
-    --accent-hover: #e8937a;
-    --accent-ink: #d9775a;
+    --ink: #eceef3;
+    --ink-muted: #a7adbb;
+    --line: rgb(236 238 243 / 0.1);
+    --line-strong: #5f6470;
+    --accent: #93a8ff;
+    --accent-hover: #b3c2ff;
+    --accent-ink: #93a8ff;
     --accent-on: #0a0a0c;
-    --accent-wash: rgb(217 119 90 / 0.1);
-    --focus: #d9775a;
-    --glow: rgb(170 160 135 / 0.13);
-    --grid-line: rgb(236 230 211 / 0.03);
-    --ray: rgb(214 196 150 / 0.07);
-    --frame: rgb(214 196 150 / 0.34);
-    --frame-faint: rgb(214 196 150 / 0.14);
+    --accent-wash: rgb(147 168 255 / 0.1);
+    --focus: #93a8ff;
+    --glow: rgb(130 150 220 / 0.14);
+    --grid-line: rgb(236 238 243 / 0.03);
+    --ray: rgb(200 210 240 / 0.07);
+    --frame: rgb(200 210 240 / 0.3);
+    --frame-faint: rgb(200 210 240 / 0.12);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 36px -14px rgb(0 0 0 / 0.8);
     --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.55), 0 24px 48px -16px rgb(0 0 0 / 0.9);
     --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
-    --chrome: linear-gradient(180deg, #f6f5f1 0%, #e2e1dc 42%, #c4c4c6 58%, #dcdbd6 100%);
-    --gunmetal: linear-gradient(180deg, #3e3e45 0%, #2b2b31 46%, #222227 58%, #2c2c32 100%);
+    --chrome: linear-gradient(180deg, #ffffff 0%, #d9dde6 100%);
+    --gunmetal: linear-gradient(180deg, #33363f 0%, #1f2128 100%);
     --chrome-ink: #0a0a0c;
-    --chrome-text: linear-gradient(180deg, #ffffff 0%, #e4e2da 40%, #8d8a80 52%, #cfccc2 72%, #f6f3ea 100%);
-    --chrome-edge: linear-gradient(180deg, rgb(236 230 211 / 0.3), rgb(236 230 211 / 0.04));
-    --chrome-rule: linear-gradient(90deg, #47443c, #ece6d3 28%, #77736a 52%, #cdc7b5 76%, #47443c);
-    --chrome-rule-v: linear-gradient(180deg, #47443c, #ece6d3 28%, #77736a 52%, #cdc7b5 76%, #47443c);
+    --chrome-text: linear-gradient(100deg, #f4f5f8 0%, #f4f5f8 30%, #b9c0cf 48%, #ffffff 64%, #dfe3eb 100%);
+    --chrome-edge: linear-gradient(180deg, rgb(236 238 243 / 0.3), rgb(236 238 243 / 0.04));
+    --chrome-rule: linear-gradient(90deg, #444852, #eceef3 28%, #727784 52%, #c9cdd6 76%, #444852);
+    --chrome-rule-v: linear-gradient(180deg, #444852, #eceef3 28%, #727784 52%, #c9cdd6 76%, #444852);
     --chrome-bar: linear-gradient(180deg, #24242a, #17171b);
     --brush: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
     --gloss: linear-gradient(115deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0) 38%);
-    --orn-1: #f4f1e8;
-    --orn-2: #aaa59a;
-    --orn-3: #5e5a52;
-    --orn-4: #d8d3c6;
+    --orn-1: #f4f5f8;
+    --orn-2: #a7adbb;
+    --orn-3: #5f6470;
+    --orn-4: #d9dde6;
 
-    --bs-link-color-rgb: 217, 119, 90;
-    --bs-link-hover-color-rgb: 236, 230, 211;
-    --bs-primary-rgb: 217, 119, 90;
+    --bs-link-color-rgb: 147, 168, 255;
+    --bs-link-hover-color-rgb: 236, 238, 243;
+    --bs-primary-rgb: 147, 168, 255;
     color-scheme: dark;
 }
 
@@ -1345,6 +1345,100 @@ a:hover {
         padding-top: 66px;
     }
 
+    .site-main .container,
+    .site-footer .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    /* Centred hero and section heads; long-form copy stays left-aligned. */
+    .hero-section .col-lg-7,
+    .section-head,
+    .section-padding > .container > .eyebrow,
+    .section-padding > .container > .section-title,
+    #about .col-lg-6:first-child > .eyebrow,
+    #about .col-lg-6:first-child > .section-title,
+    #contact .col-lg-5 > .eyebrow,
+    #contact .col-lg-5 > .section-title {
+        text-align: center;
+    }
+
+    .hero-section .eyebrow,
+    .section-head .eyebrow,
+    .section-padding > .container > .eyebrow,
+    #about .eyebrow,
+    #contact .eyebrow {
+        display: flex;
+        justify-content: center;
+    }
+
+    .hero-role,
+    .hero-tagline,
+    .section-intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .section-head {
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .hero-section {
+        padding-top: 2.5rem;
+    }
+
+    .hero-card {
+        padding: 1.25rem 1.35rem;
+    }
+
+    .fact {
+        padding: 0.6rem 0;
+    }
+
+    /* Projects become a swipeable rail instead of a long stack. */
+    .project-rail {
+        flex-wrap: nowrap;
+        margin-left: -1.25rem;
+        margin-right: -1.25rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 0.25rem 1.25rem 1rem;
+        scroll-padding-left: 1.25rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .project-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+    .project-rail > [class*="col-"] {
+        flex: 0 0 86%;
+        max-width: 86%;
+        scroll-snap-align: start;
+    }
+
+    .project-card-text {
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        flex-grow: 0;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
+    }
+
+    .project-card > .chip-list {
+        margin-top: auto;
+    }
+
+    p.rail-hint {
+        display: block;
+    }
+
     .case-study,
     .panel,
     .project-card {
@@ -1402,7 +1496,6 @@ a:hover {
         0 6px 16px -8px rgb(0 0 0 / 0.35);
     overflow: hidden;
     position: relative;
-    text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
 .btn-accent::after {
@@ -1446,9 +1539,9 @@ a:hover {
 }
 
 [data-theme="dark"] .btn-ghost {
-    --bs-btn-bg: #2b2b31;
-    --bs-btn-border-color: #4a4a52;
-    --bs-btn-color: #ece6d3;
+    --bs-btn-bg: #2a2d35;
+    --bs-btn-border-color: #4a4e59;
+    --bs-btn-color: #eceef3;
     --bs-btn-hover-color: #ffffff;
 }
 
@@ -1478,7 +1571,6 @@ a:hover {
     border: 1px solid var(--line-strong);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 0 0 / 0.2);
     color: var(--chrome-ink);
-    text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
 .theme-toggle {
@@ -1493,8 +1585,7 @@ a:hover {
 }
 
 .case-study-detail {
-    border-image: var(--chrome-rule-v) 1;
-    border-left-width: 2px;
+    border-left: 2px solid var(--accent);
 }
 
 .detail-list li::before {
@@ -1573,4 +1664,50 @@ a:hover {
 
 .case-study-band {
     border-top: 0;
+}
+
+/* Swipe hint for the project rail (mobile only). */
+.rail-hint {
+    color: var(--ink-muted);
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    margin: -0.5rem 0 0.75rem;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Case-study sections as disclosures: open on desktop, collapsed on phones. */
+details.case-study-detail > summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    list-style: none;
+}
+
+details.case-study-detail > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.case-study-detail > summary h4 {
+    margin: 0;
+}
+
+details.case-study-detail > summary::after {
+    color: var(--ink-muted);
+    content: '+';
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+details.case-study-detail[open] > summary::after {
+    content: '\2212';
+}
+
+details.case-study-detail[open] > summary {
+    margin-bottom: 0.3rem;
 }

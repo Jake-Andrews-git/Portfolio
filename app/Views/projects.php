@@ -18,7 +18,8 @@ $figureNumber = 0;
                 <a class="btn btn-ghost" href="<?= $e($githubUrl); ?>" target="_blank" rel="noopener">View GitHub</a>
             <?php endif; ?>
         </div>
-        <div class="row g-4">
+        <p class="rail-hint" aria-hidden="true">Swipe for more projects &rarr;</p>
+        <div class="row g-4 project-rail">
             <?php foreach ($projects as $project): ?>
                 <?php
                 if (($project['name'] ?? '') === 'Portfolio Website' && ($project['demo'] ?? '') === '' && $liveUrl !== '') {
@@ -97,18 +98,18 @@ $figureNumber = 0;
                                     </div>
                                 <?php endif; ?>
                                 <div class="case-study-details">
-                                    <div class="case-study-detail">
-                                        <h4 class="label label-accent">Problem</h4>
+                                    <details class="case-study-detail" open>
+                                        <summary><h4 class="label label-accent">Problem</h4></summary>
                                         <p><?= $e($caseStudy['problem']); ?></p>
-                                    </div>
-                                    <div class="case-study-detail">
-                                        <h4 class="label label-accent">Approach</h4>
+                                    </details>
+                                    <details class="case-study-detail" open>
+                                        <summary><h4 class="label label-accent">Approach</h4></summary>
                                         <p><?= $e($caseStudy['approach']); ?></p>
-                                    </div>
-                                    <div class="case-study-detail">
-                                        <h4 class="label label-accent">Outcome</h4>
+                                    </details>
+                                    <details class="case-study-detail" open>
+                                        <summary><h4 class="label label-accent">Outcome</h4></summary>
                                         <p><?= $e($caseStudy['outcome']); ?></p>
-                                    </div>
+                                    </details>
                                 </div>
                                 <footer class="case-study-actions">
                                     <ul class="chip-list">
