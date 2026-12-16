@@ -31,8 +31,37 @@
     color-scheme: dark;
 }
 
-* {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+section[id] {
+    scroll-margin-top: 4.5rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    background-color: var(--accent-color);
+    border-radius: 0 0 0.5rem 0.5rem;
+    color: var(--accent-contrast);
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    position: fixed;
+    top: 0;
+    transform: translateY(-120%);
+    z-index: 2000;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    color: var(--accent-contrast);
+    transform: translateY(0);
 }
 
 body {
@@ -97,11 +126,6 @@ a:hover {
     padding: 0.35rem 0.75rem;
 }
 
-.theme-toggle:focus-visible {
-    outline: 3px solid var(--accent-soft);
-    outline-offset: 2px;
-}
-
 .theme-toggle-icon {
     background-color: var(--accent-color);
     border-radius: 50%;
@@ -146,7 +170,6 @@ a:hover {
 .hero-card,
 .skills-card,
 .project-card,
-.next-step-card,
 .contact-card,
 .card {
     background-color: var(--surface-color);
@@ -204,9 +227,8 @@ a:hover {
     transform: translateY(-2px);
 }
 
-.linkedin-profile-badge:focus-visible {
-    outline: 3px solid color-mix(in srgb, #0a66c2 35%, transparent);
-    outline-offset: 3px;
+[data-theme="dark"] .linkedin-profile-badge:focus-visible {
+    outline-color: #fff;
 }
 
 .linkedin-profile-badge__header {
@@ -400,12 +422,11 @@ a:hover {
     margin-top: 0.85rem;
 }
 
-.case-study-detail span {
+.case-study-detail h5 {
     display: block;
     color: var(--accent-dark);
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0;
     text-transform: uppercase;
     margin-bottom: 0.25rem;
 }
@@ -473,14 +494,13 @@ a:hover {
     margin-top: 4rem;
 }
 
-.alert-container {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-}
-
 @media (max-width: 767px) {
     body {
         padding-top: 70px;
+    }
+
+    section[id] {
+        scroll-margin-top: 4rem;
     }
 
     .section-padding {
@@ -500,10 +520,6 @@ a:hover {
     .project-card .card-body,
     .case-study {
         padding: 1rem;
-    }
-
-    .case-study-with-evidence {
-        grid-template-columns: 1fr;
     }
 
     .case-study-actions {
@@ -527,5 +543,19 @@ a:hover {
 
     .case-study-with-evidence {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .linkedin-profile-badge:hover,
+    .linkedin-profile-badge:focus-visible {
+        transform: none;
     }
 }

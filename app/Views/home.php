@@ -1,27 +1,17 @@
 <?php
 /**
- * @var array|null $alerts
  * @var array $portfolio
  */
 $hero = $portfolio['hero'] ?? [];
 $facts = $portfolio['facts'] ?? [];
 ?>
-<?php if (!empty($alerts)): ?>
-    <div class="container alert-container">
-        <div class="alert alert-<?= htmlspecialchars($alerts['type'], ENT_QUOTES, 'UTF-8'); ?> alert-dismissible fade show" role="alert">
-            <?= htmlspecialchars($alerts['message'], ENT_QUOTES, 'UTF-8'); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    </div>
-<?php endif; ?>
-
-<section id="home" class="hero-section">
+<section id="home" class="hero-section" aria-labelledby="hero-heading">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-7">
                 <p class="text-uppercase text-primary fw-semibold mb-2"><?= htmlspecialchars($hero['eyebrow'] ?? "Hello, I'm", ENT_QUOTES, 'UTF-8'); ?></p>
-                <h1 class="display-4 fw-bold mb-3"><?= htmlspecialchars($hero['name'] ?? 'Jake Andrews', ENT_QUOTES, 'UTF-8'); ?></h1>
-                <h2 class="h3 text-muted mb-4"><?= htmlspecialchars($hero['title'] ?? 'First Class Honours Computer Science Graduate', ENT_QUOTES, 'UTF-8'); ?></h2>
+                <h1 class="display-4 fw-bold mb-3" id="hero-heading"><?= htmlspecialchars($hero['name'] ?? 'Jake Andrews', ENT_QUOTES, 'UTF-8'); ?></h1>
+                <p class="h3 text-muted mb-4"><?= htmlspecialchars($hero['title'] ?? 'First Class Honours Computer Science Graduate', ENT_QUOTES, 'UTF-8'); ?></p>
                 <p class="lead mb-4"><?= htmlspecialchars($hero['tagline'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
                 <a class="btn btn-primary btn-lg" href="<?= htmlspecialchars($hero['cta_target'] ?? '#projects', ENT_QUOTES, 'UTF-8'); ?>">
                     <?= htmlspecialchars($hero['cta_text'] ?? 'View Projects', ENT_QUOTES, 'UTF-8'); ?>
@@ -29,7 +19,7 @@ $facts = $portfolio['facts'] ?? [];
             </div>
             <div class="col-lg-5 mt-4 mt-lg-0">
                 <div class="hero-card p-4 rounded-4 shadow-sm">
-                    <p class="mb-2 text-uppercase text-muted small">Quick facts</p>
+                    <h2 class="h6 mb-2 text-uppercase text-muted">Quick facts</h2>
                     <ul class="list-unstyled mb-0">
                         <?php $factIndex = 0; ?>
                         <?php foreach ($facts as $label => $value): ?>
