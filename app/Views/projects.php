@@ -3,17 +3,19 @@ $projects = $portfolio['projects'] ?? [];
 $caseStudies = $portfolio['case_studies'] ?? [];
 $githubUrl = $config['links']['github'] ?? '';
 $liveUrl = $config['links']['live'] ?? '';
+$e = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+$figureNumber = 0;
 ?>
-<section id="projects" class="section-padding">
+<section id="projects" class="section-padding" aria-labelledby="projects-title">
     <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+        <div class="section-head">
             <div>
-                <p class="text-uppercase text-primary fw-semibold mb-2">Projects</p>
-                <h3 class="section-title mb-1">Recent work</h3>
-                <p class="text-muted mb-0">Evidence-backed highlights from the projects I am shaping into case studies.</p>
+                <p class="eyebrow"><span class="eyebrow-num">02</span> Projects</p>
+                <h2 class="section-title" id="projects-title">Recent work</h2>
+                <p class="section-intro">Evidence-backed highlights from the projects I am shaping into case studies.</p>
             </div>
             <?php if ($githubUrl !== ''): ?>
-                <a class="btn btn-outline-primary" href="<?= htmlspecialchars($githubUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">View GitHub</a>
+                <a class="btn btn-ghost" href="<?= $e($githubUrl); ?>" target="_blank" rel="noopener">View GitHub</a>
             <?php endif; ?>
         </div>
         <div class="row g-4">
@@ -30,62 +32,91 @@ $liveUrl = $config['links']['live'] ?? '';
         </div>
 
         <?php if (!empty($caseStudies)): ?>
-            <div class="case-study-band mt-5">
-                <div class="mb-4">
-                    <p class="text-uppercase text-primary fw-semibold mb-2">Case studies</p>
-                    <h3 class="section-title mb-1">How the work was shaped</h3>
-                    <p class="text-muted mb-0">Short writeups that connect each project to the problem, implementation approach, and outcome.</p>
+            <div class="case-study-band">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-num">03</span> Case studies</p>
+                        <h2 class="section-title">How the work was shaped</h2>
+                        <p class="section-intro">Short writeups that connect each project to the problem, implementation approach, and outcome.</p>
+                    </div>
                 </div>
                 <div class="row g-4">
                     <?php foreach ($caseStudies as $caseStudy): ?>
-                        <?php $hasEvidence = !empty($caseStudy['image']); ?>
+                        <?php
+                        $hasEvidence = !empty($caseStudy['image']);
+                        if ($hasEvidence) {
+                            $figureNumber++;
+                            $imageLarge = $caseStudy['image'];
+                            $imageSmall = $caseStudy['image_small'] ?? $imageLarge;
+                            $imageWidth = (int) ($caseStudy['image_width'] ?? 1600);
+                            $imageHeight = (int) ($caseStudy['image_height'] ?? 1000);
+                            $imageAlt = $caseStudy['image_alt'] ?? $caseStudy['name'];
+                            $imageLabel = $caseStudy['image_label'] ?? $caseStudy['name'];
+                            $imageCaption = $caseStudy['image_caption'] ?? '';
+                        }
+                        ?>
                         <div class="<?= $hasEvidence ? 'col-12' : 'col-lg-6'; ?>">
                             <article class="case-study h-100<?= $hasEvidence ? ' case-study-with-evidence' : ''; ?>">
-                                <div class="case-study-copy">
-                                    <p class="text-uppercase text-primary fw-semibold small mb-2">Case study</p>
-                                    <h4 class="h5 mb-2"><?= htmlspecialchars($caseStudy['name'], ENT_QUOTES, 'UTF-8'); ?></h4>
-                                    <p class="case-study-summary"><?= htmlspecialchars($caseStudy['summary'], ENT_QUOTES, 'UTF-8'); ?></p>
-                                    <div class="case-study-detail">
-                                        <span>Problem</span>
-                                        <p><?= htmlspecialchars($caseStudy['problem'], ENT_QUOTES, 'UTF-8'); ?></p>
+                                <header class="case-study-head">
+                                    <p class="label label-accent">Case study</p>
+                                    <h3 class="case-study-title"><?= $e($caseStudy['name']); ?></h3>
+                                    <p class="case-study-summary"><?= $e($caseStudy['summary']); ?></p>
+                                </header>
+                                <?php if ($hasEvidence): ?>
+                                    <div class="evidence-wrap">
+                                        <figure class="evidence" style="--ratio: <?= $imageWidth; ?> / <?= $imageHeight; ?>">
+                                            <div class="evidence-bar" aria-hidden="true">
+                                                <span class="evidence-dot"></span>
+                                                <span class="evidence-path"><?= $e($imageLabel); ?></span>
+                                            </div>
+                                            <button class="evidence-zoom" type="button" data-zoom data-zoom-src="<?= $e($imageLarge); ?>" data-zoom-label="<?= $e($imageLabel); ?>">
+                                                <span class="visually-hidden">Enlarge screenshot: </span>
+                                                <img
+                                                    class="evidence-image"
+                                                    src="<?= $e($imageSmall); ?>"
+                                                    srcset="<?= $e($imageSmall); ?> 960w, <?= $e($imageLarge); ?> 1600w"
+                                                    sizes="(min-width: 1200px) 540px, (min-width: 992px) 45vw, 92vw"
+                                                    width="<?= $imageWidth; ?>"
+                                                    height="<?= $imageHeight; ?>"
+                                                    alt="<?= $e($imageAlt); ?>"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                                <span class="evidence-zoom-hint" aria-hidden="true">
+                                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
+                                                </span>
+                                            </button>
+                                            <figcaption>
+                                                <span class="evidence-fig">Fig. <?= str_pad((string) $figureNumber, 2, '0', STR_PAD_LEFT); ?></span>
+                                                <?= $e($imageCaption); ?>
+                                            </figcaption>
+                                        </figure>
                                     </div>
-                                    <div class="case-study-detail">
-                                        <span>Approach</span>
-                                        <p><?= htmlspecialchars($caseStudy['approach'], ENT_QUOTES, 'UTF-8'); ?></p>
-                                    </div>
-                                    <div class="case-study-detail">
-                                        <span>Outcome</span>
-                                        <p><?= htmlspecialchars($caseStudy['outcome'], ENT_QUOTES, 'UTF-8'); ?></p>
-                                    </div>
-                                </div>
-                                <?php if (!empty($caseStudy['image'])): ?>
-                                    <figure class="case-study-evidence">
-                                        <img
-                                            class="case-study-image"
-                                            src="<?= htmlspecialchars($caseStudy['image'], ENT_QUOTES, 'UTF-8'); ?>"
-                                            alt="<?= htmlspecialchars($caseStudy['image_alt'] ?? $caseStudy['name'], ENT_QUOTES, 'UTF-8'); ?>"
-                                            loading="lazy"
-                                        >
-                                        <figcaption>Project screenshot</figcaption>
-                                    </figure>
                                 <?php endif; ?>
-                                <div class="case-study-actions">
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <?php foreach (($caseStudy['tech'] ?? []) as $tech): ?>
-                                            <span class="badge rounded-pill text-bg-success-subtle text-success-emphasis">
-                                                <?= htmlspecialchars($tech, ENT_QUOTES, 'UTF-8'); ?>
-                                            </span>
-                                        <?php endforeach; ?>
+                                <div class="case-study-details">
+                                    <div class="case-study-detail">
+                                        <h4 class="label label-accent">Problem</h4>
+                                        <p><?= $e($caseStudy['problem']); ?></p>
                                     </div>
-                                    <?php if (!empty($caseStudy['github'])): ?>
-                                        <a
-                                            class="btn btn-outline-primary btn-sm"
-                                            href="<?= htmlspecialchars($caseStudy['github'], ENT_QUOTES, 'UTF-8'); ?>"
-                                            target="_blank"
-                                            rel="noopener"
-                                        >GitHub</a>
-                                    <?php endif; ?>
+                                    <div class="case-study-detail">
+                                        <h4 class="label label-accent">Approach</h4>
+                                        <p><?= $e($caseStudy['approach']); ?></p>
+                                    </div>
+                                    <div class="case-study-detail">
+                                        <h4 class="label label-accent">Outcome</h4>
+                                        <p><?= $e($caseStudy['outcome']); ?></p>
+                                    </div>
                                 </div>
+                                <footer class="case-study-actions">
+                                    <ul class="chip-list">
+                                        <?php foreach (($caseStudy['tech'] ?? []) as $tech): ?>
+                                            <li class="chip"><?= $e($tech); ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                    <?php if (!empty($caseStudy['github'])): ?>
+                                        <a class="btn btn-ghost btn-sm" href="<?= $e($caseStudy['github']); ?>" target="_blank" rel="noopener">GitHub<span class="visually-hidden">: <?= $e($caseStudy['name']); ?> (opens in a new tab)</span></a>
+                                    <?php endif; ?>
+                                </footer>
                             </article>
                         </div>
                     <?php endforeach; ?>

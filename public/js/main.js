@@ -1,5 +1,5 @@
 /**
- * Smooth scrolling + active nav handling.
+ * Theme toggle, active nav handling, in-page scrolling and the screenshot lightbox.
  */
 (function () {
     const navLinks = document.querySelectorAll('.navbar .nav-link');
@@ -7,6 +7,7 @@
     const themeToggleLabel = document.querySelector('[data-theme-toggle-label]');
     const storedTheme = getStoredTheme();
     const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function getStoredTheme() {
         try {
@@ -26,17 +27,17 @@
 
     function applyTheme(theme) {
         const nextTheme = theme === 'dark' ? 'dark' : 'light';
+        const isDark = nextTheme === 'dark';
 
         document.documentElement.dataset.theme = nextTheme;
 
         if (themeToggle) {
-            const isDark = nextTheme === 'dark';
             themeToggle.setAttribute('aria-pressed', String(isDark));
             themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
         }
 
         if (themeToggleLabel) {
-            themeToggleLabel.textContent = nextTheme === 'dark' ? 'Light' : 'Dark';
+            themeToggleLabel.textContent = isDark ? 'Light theme' : 'Dark theme';
         }
     }
 
@@ -52,13 +53,9 @@
         });
     }
 
-    function getSections() {
-        return Array.from(navLinks)
-            .map((link) => document.querySelector(link.getAttribute('href')))
-            .filter(Boolean);
-    }
-
-    const sections = getSections();
+    const sections = Array.from(navLinks)
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
 
     function handleScroll() {
         const scrollPosition = window.scrollY + 120;
@@ -69,17 +66,23 @@
             const isActive = scrollPosition >= fromTop && scrollPosition < fromTop + height;
 
             navLinks[index].classList.toggle('active', isActive);
+
+            if (isActive) {
+                navLinks[index].setAttribute('aria-current', 'location');
+            } else {
+                navLinks[index].removeAttribute('aria-current');
+            }
         });
     }
 
     navLinks.forEach((link) => {
         link.addEventListener('click', (event) => {
-            const targetId = link.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
+            const targetElement = document.querySelector(link.getAttribute('href'));
 
             if (targetElement) {
                 event.preventDefault();
-                targetElement.scrollIntoView({ behavior: 'smooth' });
+                targetElement.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+                history.replaceState(null, '', link.getAttribute('href'));
             }
         });
     });
@@ -87,5 +90,42 @@
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('load', handleScroll);
     handleScroll();
-})();
 
+    // Screenshot lightbox: a native <dialog> handles Esc, focus trapping and focus return.
+    const lightbox = document.querySelector('[data-lightbox]');
+
+    if (lightbox && typeof lightbox.showModal === 'function') {
+        const lightboxImage = lightbox.querySelector('[data-lightbox-image]');
+        const lightboxCaption = lightbox.querySelector('[data-lightbox-caption]');
+        const lightboxPath = lightbox.querySelector('[data-lightbox-path]');
+
+        document.querySelectorAll('[data-zoom]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const image = button.querySelector('img');
+                const caption = button.closest('figure')?.querySelector('figcaption');
+
+                lightboxImage.src = button.dataset.zoomSrc || image.currentSrc || image.src;
+                lightboxImage.alt = image.alt;
+                lightboxImage.setAttribute('width', image.getAttribute('width') || '');
+                lightboxImage.setAttribute('height', image.getAttribute('height') || '');
+                lightboxCaption.textContent = caption ? caption.textContent.replace(/\s+/g, ' ').trim() : '';
+                lightboxPath.textContent = button.dataset.zoomLabel || '';
+                lightbox.showModal();
+            });
+        });
+
+        // Clicking the backdrop (outside the panel) closes the dialog.
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+    } else {
+        // No <dialog> support: open the full-size image directly instead.
+        document.querySelectorAll('[data-zoom]').forEach((button) => {
+            button.addEventListener('click', () => {
+                window.open(button.dataset.zoomSrc, '_blank', 'noopener');
+            });
+        });
+    }
+})();

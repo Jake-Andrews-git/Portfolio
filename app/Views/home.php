@@ -17,29 +17,32 @@ $facts = $portfolio['facts'] ?? [];
 
 <section id="home" class="hero-section">
     <div class="container">
-        <div class="row align-items-center">
+        <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <p class="text-uppercase text-primary fw-semibold mb-2"><?= htmlspecialchars($hero['eyebrow'] ?? "Hello, I'm", ENT_QUOTES, 'UTF-8'); ?></p>
-                <h1 class="display-4 fw-bold mb-3"><?= htmlspecialchars($hero['name'] ?? 'Jake Andrews', ENT_QUOTES, 'UTF-8'); ?></h1>
-                <h2 class="h3 text-muted mb-4"><?= htmlspecialchars($hero['title'] ?? 'First Class Honours Computer Science Graduate', ENT_QUOTES, 'UTF-8'); ?></h2>
-                <p class="lead mb-4"><?= htmlspecialchars($hero['tagline'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
-                <a class="btn btn-primary btn-lg" href="<?= htmlspecialchars($hero['cta_target'] ?? '#projects', ENT_QUOTES, 'UTF-8'); ?>">
-                    <?= htmlspecialchars($hero['cta_text'] ?? 'View Projects', ENT_QUOTES, 'UTF-8'); ?>
-                </a>
+                <p class="eyebrow reveal" style="--i: 0"><?= htmlspecialchars($hero['eyebrow'] ?? "Hello, I'm", ENT_QUOTES, 'UTF-8'); ?></p>
+                <h1 class="hero-name reveal" style="--i: 1"><?= htmlspecialchars($hero['name'] ?? 'Jake Andrews', ENT_QUOTES, 'UTF-8'); ?></h1>
+                <p class="hero-role reveal" style="--i: 2"><?= htmlspecialchars($hero['title'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+                <p class="hero-tagline reveal" style="--i: 3"><?= htmlspecialchars($hero['tagline'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
+                <div class="hero-actions reveal" style="--i: 4">
+                    <a class="btn btn-accent btn-lg" href="<?= htmlspecialchars($hero['cta_target'] ?? '#projects', ENT_QUOTES, 'UTF-8'); ?>">
+                        <?= htmlspecialchars($hero['cta_text'] ?? 'View Projects', ENT_QUOTES, 'UTF-8'); ?>
+                    </a>
+                    <a class="btn btn-ghost btn-lg" href="#contact">Get in touch</a>
+                </div>
             </div>
-            <div class="col-lg-5 mt-4 mt-lg-0">
-                <div class="hero-card p-4 rounded-4 shadow-sm">
-                    <p class="mb-2 text-uppercase text-muted small">Quick facts</p>
-                    <ul class="list-unstyled mb-0">
+            <div class="col-lg-5">
+                <div class="hero-card reveal" style="--i: 3">
+                    <p class="hero-card-label">Quick facts</p>
+                    <dl class="fact-list">
                         <?php $factIndex = 0; ?>
                         <?php foreach ($facts as $label => $value): ?>
+                            <div class="fact reveal" style="--i: <?= 4 + $factIndex; ?>">
+                                <dt><?= htmlspecialchars((string) $label, ENT_QUOTES, 'UTF-8'); ?></dt>
+                                <dd><?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); ?></dd>
+                            </div>
                             <?php $factIndex++; ?>
-                            <li class="py-2<?= $factIndex < count($facts) ? ' border-bottom' : ''; ?>">
-                                <span class="text-muted d-block small"><?= htmlspecialchars((string) $label, ENT_QUOTES, 'UTF-8'); ?></span>
-                                <span class="fw-semibold"><?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8'); ?></span>
-                            </li>
                         <?php endforeach; ?>
-                    </ul>
+                    </dl>
                 </div>
             </div>
         </div>
