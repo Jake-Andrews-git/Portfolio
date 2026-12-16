@@ -146,7 +146,6 @@ a:hover {
 .hero-card,
 .skills-card,
 .project-card,
-.next-step-card,
 .contact-card,
 .card {
     background-color: var(--surface-color);
@@ -471,11 +470,6 @@ a:hover {
     background-color: var(--surface-color);
     border-top: 1px solid var(--border-color);
     margin-top: 4rem;
-}
-
-.alert-container {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
 }
 
 @media (max-width: 767px) {

@@ -1,20 +1,10 @@
 <?php
 /**
- * @var array|null $alerts
  * @var array $portfolio
  */
 $hero = $portfolio['hero'] ?? [];
 $facts = $portfolio['facts'] ?? [];
 ?>
-<?php if (!empty($alerts)): ?>
-    <div class="container alert-container">
-        <div class="alert alert-<?= htmlspecialchars($alerts['type'], ENT_QUOTES, 'UTF-8'); ?> alert-dismissible fade show" role="alert">
-            <?= htmlspecialchars($alerts['message'], ENT_QUOTES, 'UTF-8'); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    </div>
-<?php endif; ?>
-
 <section id="home" class="hero-section">
     <div class="container">
         <div class="row align-items-center">
