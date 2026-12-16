@@ -1,5 +1,6 @@
 /**
- * Smooth scrolling + active nav handling.
+ * Theme toggle and mobile menu handling.
+ * Active nav state comes from Bootstrap scrollspy; smooth scrolling is in the CSS.
  */
 (function () {
     const navLinks = document.querySelectorAll('.navbar .nav-link');
@@ -52,40 +53,13 @@
         });
     }
 
-    function getSections() {
-        return Array.from(navLinks)
-            .map((link) => document.querySelector(link.getAttribute('href')))
-            .filter(Boolean);
-    }
-
-    const sections = getSections();
-
-    function handleScroll() {
-        const scrollPosition = window.scrollY + 120;
-
-        sections.forEach((section, index) => {
-            const fromTop = section.offsetTop;
-            const height = section.offsetHeight;
-            const isActive = scrollPosition >= fromTop && scrollPosition < fromTop + height;
-
-            navLinks[index].classList.toggle('active', isActive);
-        });
-    }
+    const navCollapse = document.getElementById('navbarContent');
 
     navLinks.forEach((link) => {
-        link.addEventListener('click', (event) => {
-            const targetId = link.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                event.preventDefault();
-                targetElement.scrollIntoView({ behavior: 'smooth' });
+        link.addEventListener('click', () => {
+            if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap) {
+                window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
             }
         });
     });
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('load', handleScroll);
-    handleScroll();
 })();
-
