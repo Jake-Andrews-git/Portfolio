@@ -13,8 +13,8 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <meta name="description" content="Portfolio of Jake Andrews, Junior Software Engineer at Citizens Advice, with case studies in secure backends, REST APIs and full-stack applications.">
-    <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
