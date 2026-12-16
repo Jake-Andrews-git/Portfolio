@@ -6,11 +6,11 @@ $liveUrl = $config['links']['live'] ?? '';
 $e = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $figureNumber = 0;
 ?>
-<section id="projects" class="section-padding" aria-labelledby="projects-title">
+<section id="projects" class="section-padding section-band" aria-labelledby="projects-title">
     <div class="container">
         <div class="section-head">
             <div>
-                <p class="eyebrow"><span class="eyebrow-num">02</span> Projects</p>
+                <p class="eyebrow"><span class="eyebrow-num">03</span> Projects</p>
                 <h2 class="section-title" id="projects-title">Recent work</h2>
                 <p class="section-intro">Evidence-backed highlights from the projects I am shaping into case studies.</p>
             </div>
@@ -37,7 +37,7 @@ $figureNumber = 0;
                 <?php include __DIR__ . '/components/ornament.php'; ?>
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow"><span class="eyebrow-num">03</span> Case studies</p>
+                        <p class="eyebrow"><span class="eyebrow-num">04</span> Case studies</p>
                         <h2 class="section-title">How the work was shaped</h2>
                         <p class="section-intro">Short writeups that connect each project to the problem, implementation approach, and outcome.</p>
                     </div>

@@ -50,6 +50,6 @@ $facts = $portfolio['facts'] ?? [];
 </section>
 
 <?php include __DIR__ . '/about.php'; ?>
-<?php include __DIR__ . '/projects.php'; ?>
 <?php include __DIR__ . '/experience.php'; ?>
+<?php include __DIR__ . '/projects.php'; ?>
 <?php include __DIR__ . '/contact.php'; ?>
