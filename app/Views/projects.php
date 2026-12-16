@@ -63,6 +63,7 @@ $figureNumber = 0;
                                     <p class="case-study-summary"><?= $e($caseStudy['summary']); ?></p>
                                 </header>
                                 <?php if ($hasEvidence): ?>
+                                    <div class="evidence-col">
                                     <div class="evidence-wrap">
                                         <figure class="evidence" style="--ratio: <?= $imageWidth; ?> / <?= $imageHeight; ?>">
                                             <div class="evidence-bar" aria-hidden="true">
@@ -91,6 +92,7 @@ $figureNumber = 0;
                                                 <?= $e($imageCaption); ?>
                                             </figcaption>
                                         </figure>
+                                    </div>
                                     </div>
                                 <?php endif; ?>
                                 <div class="case-study-details">
