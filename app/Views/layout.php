@@ -13,11 +13,11 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <meta name="description" content="Portfolio of Jake Andrews, Junior Software Engineer at Citizens Advice, with case studies in secure backends, REST APIs and full-stack applications.">
-    <meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef0f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         (function () {
             try {
@@ -33,6 +33,21 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     <link rel="stylesheet" href="<?= $baseUrl; ?>/css/styles.css">
 </head>
 <body>
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="chrome-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color: var(--orn-1)" />
+                <stop offset="0.45" style="stop-color: var(--orn-2)" />
+                <stop offset="0.55" style="stop-color: var(--orn-3)" />
+                <stop offset="1" style="stop-color: var(--orn-4)" />
+            </linearGradient>
+            <g id="thorn-half">
+                <path d="M128 12 C138 9 148 4 156 1 C152 6 146 10 140 12 C146 14 152 18 156 23 C148 20 138 15 128 12 Z" />
+                <path d="M142 12 C160 10 178 9 196 11.4 L238 11.6 L238 12.4 L196 12.6 C178 15 160 14 142 12 Z" />
+                <circle cx="204" cy="12" r="2.2" />
+            </g>
+        </defs>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
     <nav class="navbar navbar-expand-lg fixed-top site-nav" id="primaryNav" aria-label="Primary">
         <div class="container">
@@ -70,6 +85,7 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     </main>
 
     <footer class="site-footer">
+        <?php include __DIR__ . '/components/ornament.php'; ?>
         <div class="container site-footer-inner">
             <span>&copy; <?= date('Y'); ?> Jake Andrews &middot; Built with plain PHP</span>
             <span class="site-footer-links">

@@ -4,7 +4,7 @@ $education = $portfolio['education'] ?? [];
 ?>
 <section id="experience" class="section-padding section-band" aria-labelledby="experience-title">
     <div class="container">
-        <p class="eyebrow"><span class="eyebrow-num">04</span> Experience</p>
+        <p class="eyebrow"><span class="eyebrow-num">IV</span> Experience</p>
         <h2 class="section-title" id="experience-title">Education and work</h2>
         <div class="row g-4">
             <?php foreach ($roles as $role): ?>
