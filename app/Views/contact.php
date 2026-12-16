@@ -10,16 +10,16 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
                 <p class="text-uppercase text-primary fw-semibold mb-2">Contact</p>
                 <h2 class="section-title" id="contact-heading">Get in touch</h2>
                 <p class="text-body-secondary fs-5">
-                    I am currently seeking graduate opportunities in software engineering, backend development, cloud engineering, and cyber security.
+                    I am currently seeking graduate opportunities in software engineering, backend development, cloud engineering and cyber security.
                 </p>
             </div>
             <div class="col-lg-7">
                 <article class="card border-0 shadow-sm contact-card">
                     <div class="card-body p-4 p-lg-5">
                         <p class="text-uppercase small fw-semibold text-primary mb-2">Open to opportunities</p>
-                        <h3 class="h5 mb-3">Graduate, backend, cloud, and security conversations</h3>
+                        <h3 class="h5 mb-3">Graduate, backend, cloud and security conversations</h3>
                         <p class="text-body-secondary mb-4">
-                            I can share more detail about the work on this site, talk through code samples, or discuss how I could support your team.
+                            I am happy to talk through the work on this site or go through code samples.
                         </p>
                         <div class="contact-actions">
                             <?php if ($contactEmail !== '' || $githubUrl !== '' || $linkedinUrl === ''): ?>

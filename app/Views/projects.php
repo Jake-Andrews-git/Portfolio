@@ -10,7 +10,7 @@ $liveUrl = $config['links']['live'] ?? '';
             <div>
                 <p class="text-uppercase text-primary fw-semibold mb-2">Projects</p>
                 <h2 class="section-title mb-1" id="projects-heading">Recent work</h2>
-                <p class="text-muted mb-0">Evidence-backed highlights from the projects I am shaping into case studies.</p>
+                <p class="text-muted mb-0">Selected projects. Most have a case study further down.</p>
             </div>
             <?php if ($githubUrl !== ''): ?>
                 <a class="btn btn-outline-primary" href="<?= htmlspecialchars($githubUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">View GitHub<span class="visually-hidden"> profile (opens in a new tab)</span></a>
@@ -33,7 +33,7 @@ $liveUrl = $config['links']['live'] ?? '';
             <div class="case-study-band mt-5">
                 <div class="mb-4">
                     <h3 class="section-title mb-1">Case studies</h3>
-                    <p class="text-muted mb-0">Short writeups that connect each project to the problem, implementation approach, and outcome.</p>
+                    <p class="text-muted mb-0">The problem, approach and outcome for each of these projects.</p>
                 </div>
                 <div class="row g-4">
                     <?php foreach ($caseStudies as $caseStudy): ?>
