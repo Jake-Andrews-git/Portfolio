@@ -399,12 +399,11 @@ a:hover {
     margin-top: 0.85rem;
 }
 
-.case-study-detail span {
+.case-study-detail h5 {
     display: block;
     color: var(--accent-dark);
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0;
     text-transform: uppercase;
     margin-bottom: 0.25rem;
 }
