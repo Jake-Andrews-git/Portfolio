@@ -5,14 +5,12 @@ $githubUrl = $config['links']['github'] ?? '';
 $liveUrl = $config['links']['live'] ?? '';
 $e = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $figureNumber = 0;
-$roman = static fn (int $n): string => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][$n - 1] ?? (string) $n;
-$cardNumber = 0;
 ?>
 <section id="projects" class="section-padding" aria-labelledby="projects-title">
     <div class="container">
         <div class="section-head">
             <div>
-                <p class="eyebrow"><span class="eyebrow-num">II</span> Projects</p>
+                <p class="eyebrow"><span class="eyebrow-num">02</span> Projects</p>
                 <h2 class="section-title" id="projects-title">Recent work</h2>
                 <p class="section-intro">Evidence-backed highlights from the projects I am shaping into case studies.</p>
             </div>
@@ -23,8 +21,6 @@ $cardNumber = 0;
         <div class="row g-4">
             <?php foreach ($projects as $project): ?>
                 <?php
-                $cardNumber++;
-                $cardNumeral = $roman($cardNumber);
                 if (($project['name'] ?? '') === 'Portfolio Website' && ($project['demo'] ?? '') === '' && $liveUrl !== '') {
                     $project['demo'] = $liveUrl;
                 }
@@ -40,13 +36,13 @@ $cardNumber = 0;
                 <?php include __DIR__ . '/components/ornament.php'; ?>
                 <div class="section-head">
                     <div>
-                        <p class="eyebrow"><span class="eyebrow-num">III</span> Case studies</p>
+                        <p class="eyebrow"><span class="eyebrow-num">03</span> Case studies</p>
                         <h2 class="section-title">How the work was shaped</h2>
                         <p class="section-intro">Short writeups that connect each project to the problem, implementation approach, and outcome.</p>
                     </div>
                 </div>
                 <div class="row g-4">
-                    <?php foreach ($caseStudies as $caseIndex => $caseStudy): ?>
+                    <?php foreach ($caseStudies as $caseStudy): ?>
                         <?php
                         $hasEvidence = !empty($caseStudy['image']);
                         if ($hasEvidence) {
@@ -63,7 +59,7 @@ $cardNumber = 0;
                         <div class="<?= $hasEvidence ? 'col-12' : 'col-lg-6'; ?>">
                             <article class="case-study h-100<?= $hasEvidence ? ' case-study-with-evidence' : ''; ?>">
                                 <header class="case-study-head">
-                                    <p class="label label-accent">Case study <span class="case-numeral"><?= $roman($caseIndex + 1); ?></span></p>
+                                    <p class="label label-accent">Case study</p>
                                     <h3 class="case-study-title"><?= $e($caseStudy['name']); ?></h3>
                                     <p class="case-study-summary"><?= $e($caseStudy['summary']); ?></p>
                                 </header>

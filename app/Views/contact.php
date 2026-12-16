@@ -9,7 +9,7 @@ $linkedinBadge = $portfolio['linkedin_badge'] ?? [];
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-5">
-                <p class="eyebrow"><span class="eyebrow-num">V</span> Contact</p>
+                <p class="eyebrow"><span class="eyebrow-num">05</span> Contact</p>
                 <h2 class="section-title" id="contact-title"><?= htmlspecialchars($contactCopy['heading'] ?? "Let's talk", ENT_QUOTES, 'UTF-8'); ?></h2>
                 <p class="lead-copy"><?= htmlspecialchars($contactCopy['intro'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
             </div>

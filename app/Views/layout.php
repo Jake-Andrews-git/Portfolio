@@ -17,7 +17,7 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script>
         (function () {
             try {
@@ -85,7 +85,6 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     </main>
 
     <footer class="site-footer">
-        <?php include __DIR__ . '/components/ornament.php'; ?>
         <div class="container site-footer-inner">
             <span>&copy; <?= date('Y'); ?> Jake Andrews &middot; Built with plain PHP</span>
             <span class="site-footer-links">

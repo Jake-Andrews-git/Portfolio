@@ -1,7 +1,4 @@
 <article class="project-card h-100">
-    <?php if (!empty($cardNumeral)): ?>
-        <span class="card-numeral" aria-hidden="true"><?= htmlspecialchars($cardNumeral, ENT_QUOTES, 'UTF-8'); ?></span>
-    <?php endif; ?>
     <h3 class="project-card-title"><?= htmlspecialchars($project['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
     <p class="project-card-text"><?= htmlspecialchars($project['description'], ENT_QUOTES, 'UTF-8'); ?></p>
     <ul class="chip-list">

@@ -10,7 +10,7 @@ if (empty($skillCategories) && !empty($skills)) {
     <div class="container">
         <div class="row align-items-start g-5">
             <div class="col-lg-6">
-                <p class="eyebrow"><span class="eyebrow-num">I</span> About</p>
+                <p class="eyebrow"><span class="eyebrow-num">01</span> About</p>
                 <h2 class="section-title" id="about-title"><?= htmlspecialchars($about['heading'] ?? 'A little about me', ENT_QUOTES, 'UTF-8'); ?></h2>
                 <?php foreach (($about['body'] ?? []) as $index => $paragraph): ?>
                     <p class="<?= $index === 0 ? 'lead-copy' : 'body-copy'; ?>">
