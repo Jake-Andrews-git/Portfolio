@@ -212,7 +212,7 @@ return [
         [
             'role' => 'Shop Assistant',
             'company' => 'Parfetts / Go Local',
-            'dates' => 'Oct 2020 - Present',
+            'dates' => 'Oct 2020 - Nov 2026',
             'details' => [
                 'Delivered excellent customer service in a fast-paced retail environment.',
                 'Developed communication, teamwork, and problem-solving skills.',
