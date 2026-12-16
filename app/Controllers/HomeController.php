@@ -14,7 +14,7 @@ class HomeController extends BaseController
         $portfolio = $this->config['portfolio'] ?? [];
 
         return $this->render('home', [
-            'pageTitle' => 'Home | ' . ($this->config['app']['name'] ?? 'Portfolio'),
+            'pageTitle' => ($this->config['app']['name'] ?? 'Portfolio') . ' | Software Engineer',
             'alerts' => $alerts,
             'portfolio' => $portfolio,
         ]);

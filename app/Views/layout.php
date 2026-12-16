@@ -5,6 +5,7 @@ $baseUrl = rtrim($config['app']['base_url'] ?? '', '/');
 $contactEmail = $config['contact']['email'] ?? '';
 $githubUrl = $config['links']['github'] ?? '';
 $linkedinUrl = $config['links']['linkedin'] ?? '';
+$metaDescription = 'Portfolio of Jake Andrews, a Junior Software Engineer and First Class Computer Science graduate. Secure backend systems, REST APIs and full-stack applications.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +13,16 @@ $linkedinUrl = $config['links']['linkedin'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
-    <meta name="description" content="Personal portfolio of Jake Andrews, Computer Science student and developer.">
+    <meta name="description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= htmlspecialchars($siteTitle, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8'); ?>">
+    <?php if ($baseUrl !== ''): ?>
+    <meta property="og:url" content="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>/">
+    <link rel="canonical" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>/">
+    <?php endif; ?>
+    <meta name="twitter:card" content="summary">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
