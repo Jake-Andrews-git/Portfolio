@@ -211,7 +211,7 @@ return [
         ],
         [
             'role' => 'Shop Assistant',
-            'company' => 'Parfetts / Go Local',
+            'company' => 'Hadfield GL Stores Ltd and Glossop GL Stores Ltd',
             'dates' => 'Oct 2020 - Nov 2026',
             'details' => [
                 'Delivered excellent customer service in a fast-paced retail environment.',
